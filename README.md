@@ -1,161 +1,189 @@
 # Supply Chain Analytics and Optimization System
 
-## 1. Project Overview
+## About the Project
 
-The Supply Chain Analytics and Optimization System is a data analytics and machine learning project developed using Python.
+This project focuses on analyzing supply chain data using Python, data analytics, and machine learning.
 
-The project analyzes historical supply chain data to understand sales performance, product categories, customer segments and delivery operations.
+The main purpose is to understand sales performance, product categories, customer segments, and delivery patterns. I also implemented three machine learning techniques to explore product clustering, product associations, and delivery risk prediction.
 
-It uses machine learning algorithms to identify product clusters, discover product associations and predict delivery risk.
+An interactive dashboard was developed using Streamlit to display the analysis and machine learning results.
 
-An interactive dashboard built using Streamlit and Plotly allows users to explore business insights through visualizations.
+## Technologies Used
 
-## 2. Project Objectives
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Plotly
+- Scikit-learn
+- MLxtend
+- Jupyter Notebook
+- Streamlit
+- Joblib
 
-- Analyze historical supply chain data.
-- Identify high-performing product categories.
-- Understand monthly sales trends.
-- Analyze customer segments and profitability.
-- Evaluate delivery performance and late-delivery risk.
-- Group product categories using K-Means clustering.
-- Discover product associations using the Apriori algorithm.
-- Predict delivery risk using Random Forest classification.
-- Present insights through an interactive dashboard.
+## Dataset
 
-## 3. Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Programming language |
-| Pandas | Data manipulation and analysis |
-| NumPy | Numerical operations |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualization |
-| Plotly | Interactive charts |
-| Scikit-learn | Machine learning |
-| MLxtend | Apriori algorithm |
-| Streamlit | Interactive dashboard |
-| Jupyter Notebook | Development and experimentation |
-
-## 4. Dataset Information
-
-**Dataset:** DataCo Smart Supply Chain Dataset
+**Dataset Name:** DataCo Smart Supply Chain Dataset
 
 **Source:** Kaggle
 
 [Download Dataset](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis)
 
-Dataset details:
-
-- Records: 180,519
+- Total records: 180,519
 - Original columns: 53
-- Cleaned dataset columns: 46
-- Data includes product information, customer segments, sales, shipping details and delivery information.
 
-## 5. Project Workflow
+The dataset contains information about orders, products, customers, sales, and shipping.
 
-### Phase 1: Dataset Understanding
+Personal information such as customer email addresses and passwords was excluded during data cleaning.
 
-- Loaded and explored the dataset.
-- Examined dataset dimensions and data types.
-- Identified missing values and duplicate records.
-- Understood important business columns.
+Note: Dataset CSV files and saved model files are not included in this repository. They need to be downloaded or generated separately.
 
-### Phase 2: Data Cleaning and Preprocessing
+## Project Steps
+
+### 1. Data Understanding
+
+In this stage, I explored the dataset to understand its structure and contents.
+
+- Checked the number of rows and columns.
+- Identified missing values.
+- Checked duplicate records.
+- Examined product categories and customer segments.
+- Analyzed shipping modes and order status.
+
+Notebook: `data_understanding.ipynb`
+
+### 2. Data Cleaning
+
+The dataset was cleaned before performing further analysis.
 
 - Handled missing values.
 - Removed unnecessary columns.
-- Removed personal customer information.
 - Converted date columns into datetime format.
-- Removed unnecessary whitespace.
-- Exported the cleaned dataset.
+- Removed personal customer information.
+- Removed unwanted spaces from text columns.
 
-### Phase 3: Exploratory Data Analysis (EDA)
+Notebook: `data_cleaning.ipynb`
 
-Performed analysis on:
+### 3. Exploratory Data Analysis
 
-- Customer segments.
-- Product categories.
-- Shipping modes.
-- Order status.
+Performed analysis to understand different aspects of supply chain operations.
+
+The analysis includes:
+
+- Sales by product category.
 - Monthly sales.
-- Product sales and profitability.
-- Delivery performance.
+- Sales and profit by customer segment.
+- Delivery status.
+- Shipping mode analysis.
+- Late delivery risk.
+- Order status distribution.
 
-### Phase 4: Machine Learning
+Notebook: `eda.ipynb`
 
-**1. K-Means Clustering**
+### 4. Machine Learning
 
-- Used to group product categories based on sales, profit and order quantities.
-- Applied StandardScaler for feature scaling.
+I implemented three machine learning techniques in this project.
+
+#### K-Means Clustering
+
+**Type:** Unsupervised Learning
+
+Used K-Means to group product categories based on their sales, profit, and order quantities.
+
+Steps performed:
+- Selected relevant product features.
+- Applied StandardScaler.
 - Used the Elbow Method to select the number of clusters.
-- Identified four product clusters.
+- Applied K-Means with 4 clusters.
 
-**2. Apriori Association Rule Mining**
+The result grouped 50 product categories into four clusters based on their performance.
 
-- Used to discover relationships between products purchased together.
+Notebook: `kmeans_clustering.ipynb`
+
+#### Apriori Algorithm
+
+**Type:** Unsupervised Learning
+
+Used the Apriori algorithm to analyze product combinations within orders.
+
+Steps performed:
+- Grouped products using Order ID.
 - Applied TransactionEncoder.
-- Generated frequent itemsets and association rules.
-- Evaluated rules using support, confidence and lift.
+- Generated frequent itemsets.
+- Generated association rules.
 
-**3. Random Forest Classification**
+Results:
+- 124 frequent itemsets.
+- 211 association rules.
+- No rules with lift greater than 1 were found in the analyzed transactions.
 
-- Used to classify delivery risk.
-- Applied one-hot encoding to categorical features.
-- Split the dataset into training and testing sets.
-- Evaluated the model using accuracy, classification report and confusion matrix.
+Notebook: `apriori_analysis.ipynb`
+
+#### Random Forest Classification
+
+**Type:** Supervised Learning
+
+Used Random Forest Classifier to predict late delivery risk.
+
+Target column: `Late_delivery_risk`
+
+Steps performed:
+- Selected relevant features.
+- Converted categorical columns using one-hot encoding.
+- Split the data into training and testing sets.
+- Trained the Random Forest model.
+- Evaluated the model using accuracy, classification report, and confusion matrix.
 
 **Model Accuracy: 67.32%**
 
-Note: This is the accuracy obtained from the current experimental dataset and feature selection. It should not be interpreted as proof of production-ready delivery prediction.
+This is the result obtained from the current model and dataset. Further improvements may be possible through feature selection and model tuning.
 
-### Phase 5: Interactive Dashboard
+Notebook: `random_forest_delivery_prediction.ipynb`
 
-Developed an interactive dashboard using Streamlit and Plotly.
+## Streamlit Dashboard
 
-Dashboard sections:
+I developed an interactive dashboard using Streamlit and Plotly.
 
-**Overview**
-- Total orders.
-- Total sales.
-- Unique products.
-- Late-delivery risk orders.
-- Dataset preview.
+The dashboard has five sections.
 
-**Sales Analysis**
-- Sales by product category.
-- Monthly sales trends.
-- Sales by customer segment.
+**1. Overview**
+- Total orders
+- Total sales
+- Unique products
+- Late delivery risk orders
+- Dataset preview
 
-**Delivery Analysis**
-- Delivery status distribution.
-- Late-delivery risk analysis.
-- Delivery performance by shipping mode.
+**2. Sales Analysis**
+- Sales by product category
+- Monthly sales
+- Sales by customer segment
 
-**Customer Analysis**
-- Sales by customer segment.
-- Profit by customer segment.
-- Orders by customer segment.
+**3. Delivery Analysis**
+- Delivery status distribution
+- Late delivery risk
+- Delivery performance by shipping mode
 
-**Machine Learning Insights**
-- K-Means clustering results.
-- Apriori association rules.
-- Random Forest prediction results.
-- Confusion matrix and classification report.
+**4. Customer Analysis**
+- Sales by customer segment
+- Profit by customer segment
+- Order distribution by customer segment
 
-## 6. Project Structure
+**5. Machine Learning Insights**
+- K-Means clustering results
+- Apriori analysis results
+- Random Forest prediction results
+- Model performance
+
+The dashboard displays the results generated from the notebooks. The models are not trained again when the dashboard is started.
+
+## Project Structure
 
 ```text
 Supply Chain Analytics and Optimization System/
 │
 ├── dataset/
-│   ├── DataCoSupplyChainDataset.csv
-│   ├── cleaned_supply_chain.csv
-│   ├── product_clustering_results.csv
-│   ├── delivery_risk_predictions.csv
-│   ├── apriori_frequent_itemsets.csv
-│   └── apriori_association_rules.csv
-│
+├── models/
 ├── notebooks/
 │   ├── data_understanding.ipynb
 │   ├── data_cleaning.ipynb
@@ -164,13 +192,8 @@ Supply Chain Analytics and Optimization System/
 │   ├── apriori_analysis.ipynb
 │   └── random_forest_delivery_prediction.ipynb
 │
-├── models/
-│   ├── kmeans_model.pkl
-│   ├── kmeans_scaler.pkl
-│   └── random_forest_delivery_model.pkl
-│
-├── visualizations/
-│
+├── src/
+├── visualization/
 ├── app.py
 ├── main.py
 ├── requirements.txt
@@ -178,68 +201,88 @@ Supply Chain Analytics and Optimization System/
 └── .gitignore
 ```
 
-## 7. Installation and Execution
+Note: Dataset and model files are excluded from GitHub.
 
-### Step 1: Clone the Repository
+## How to Run the Project
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### Step 2: Navigate to the Project Folder
+### 1. Clone the Repository
 
 ```bash
-cd "Supply Chain Analytics and Optimization System"
+git clone https://github.com/Kavin-Prakash-MK/-Supply-Chain-Analytics-and-Optimization.git
 ```
 
-### Step 3: Create a Virtual Environment
+### 2. Open the Project Folder
+
+```bash
+cd -Supply-Chain-Analytics-and-Optimization
+```
+
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### Step 4: Activate the Environment
+### 4. Activate the Environment
 
-Windows PowerShell:
+For Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-### Step 5: Install Dependencies
+### 5. Install the Required Libraries
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 6: Run the Dashboard
+### 6. Download the Dataset
+
+Download the DataCo Smart Supply Chain Dataset from Kaggle and place the original CSV file inside the `dataset` folder.
+
+### 7. Run the Notebooks
+
+Run the notebooks in this order:
+
+1. Data Understanding
+2. Data Cleaning
+3. EDA
+4. K-Means Clustering
+5. Apriori Analysis
+6. Random Forest Delivery Prediction
+
+This will generate the cleaned dataset and machine learning result files needed by the dashboard.
+
+### 8. Start the Dashboard
 
 ```bash
 streamlit run app.py
 ```
 
-The dashboard will open in your web browser.
+The dashboard will open in your browser.
 
-## 8. Results
+## Results
 
-The project provides the following insights:
+Through this project, I completed:
 
-- Identifies high-performing and lower-performing product categories.
-- Analyzes monthly sales trends.
-- Compares sales and profitability across customer segments.
-- Examines delivery status and shipping performance.
-- Groups product categories into four clusters.
-- Generates product association rules.
-- Evaluates delivery risk classification using Random Forest.
+- Analysis of 180,519 supply chain records.
+- Data cleaning and exploratory data analysis.
+- Product grouping using K-Means.
+- Product association analysis using Apriori.
+- Delivery risk classification using Random Forest.
+- An interactive dashboard with five sections.
 
-## 9. Future Enhancements
+## Future Improvements
 
-- Deploy the dashboard online.
-- Improve delivery risk prediction.
-- Add interactive filters for dates, products and customer segments.
-- Integrate real-time supply chain data.
-- Develop demand forecasting capabilities.
+- Improve the accuracy of delivery risk prediction.
+- Try other machine learning algorithms.
+- Add more visualizations.
+- Explore additional supply chain optimization methods.
+- Add real-time data support.
 
-## 10. Author
+## Author
 
-Developed as a Supply Chain Analytics and Machine Learning project using Python.
+**Kavin Prakash**
+
+GitHub: https://github.com/Kavin-Prakash-MK
